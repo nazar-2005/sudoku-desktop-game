@@ -14,6 +14,19 @@ import sudoku.model.solver.BacktrackingSudokuSolver;
 
 public class SudokuBoardTest {
 
+    @Test 
+    void testFilledSudokuBoard(){
+        SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+
+        try{
+            sudokuBoard.solveGame();
+            sudokuBoard.checkEndGame();
+        }catch(FillingBoardSudokuException e){
+            fail("testFilledSudokuBoard() threw an InvalidSudokuException");
+
+        }
+
+    }
     @Test
     void testFillBoardCorrectness() {
         SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
